@@ -73,7 +73,7 @@ abstract class ItemDao {
     abstract suspend fun delete(item: Item)
 
     @Update
-    abstract fun update(item: Item)
+    abstract suspend fun update(item: Item)
 
     @Transaction
     open suspend fun insertItemWithCategories(item: Item, categoryIds: List<Long>) {
