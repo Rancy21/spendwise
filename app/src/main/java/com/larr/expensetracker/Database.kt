@@ -1,6 +1,7 @@
 package com.larr.expensetracker
 
 import android.content.Context
+import androidx.room.AutoMigration
 import androidx.room.ColumnInfo
 import androidx.room.Dao
 import androidx.room.Database
@@ -101,7 +102,8 @@ interface CategoryDao {
 
 @Database(
     entities = [Item::class, Category::class, ItemCategoryCrossRef::class, Expense::class, Movement::class],
-    version = 4
+    version = 5, exportSchema = true,
+    autoMigrations = [AutoMigration(from =4, to = 5)]
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun itemDao(): ItemDao
@@ -119,8 +121,7 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "expenses.db"
-                ).fallbackToDestructiveMigration(dropAllTables = true)
-                    .build().also { INSTANCE = it }            }
+                ).build().also { INSTANCE = it }            }
     }
 }
 

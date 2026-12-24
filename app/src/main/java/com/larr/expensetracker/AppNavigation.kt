@@ -44,7 +44,7 @@ private val tabs = listOf(
 
 @Composable
 fun AppNavigation() {
-    val backStack = rememberNavBackStack(ItemsKey)
+    val backStack = rememberNavBackStack(WalletKey)
     val currentKey = backStack.lastOrNull()
 
     Scaffold(
