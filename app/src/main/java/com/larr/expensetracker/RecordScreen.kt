@@ -47,12 +47,17 @@ import kotlin.math.roundToLong
 fun RecordScreen(modifier: Modifier = Modifier, vm: RecordViewModel = viewModel()) {
     val items by vm.items.collectAsStateWithLifecycle()
     val recent by vm.recent.collectAsStateWithLifecycle()
+    val cash by vm.cash.collectAsStateWithLifecycle()
+    val momo by vm.momo.collectAsStateWithLifecycle()
+
 
     RecordContent(
         allItems = items,
         recent = recent,
         onSave = vm::addExpense,
         onDelete = vm::deleteExpense,
+        cash = cash,
+        momo = momo,
         modifier = modifier
     )
 }
@@ -70,6 +75,8 @@ fun RecordContent(
     recent: List<ExpenseWithItem>,
     onSave: (item: Item, quantity: Double, account: Account, date: String) -> Unit,
     onDelete: (Expense) -> Unit,
+    momo: Long,
+    cash: Long,
     modifier: Modifier = Modifier
 ) {
     var query by remember { mutableStateOf("") }
@@ -211,6 +218,13 @@ fun RecordContent(
                             selected = account == a,
                             onClick = { account = a },
                             label = { Text(a.label) }
+                        )
+                    }
+                    val available = if (account == Account.CASH) cash else momo
+                    if (total != null && total > available) {
+                        Text(
+                            "This more than your ${account.label} balance",
+                            color = MaterialTheme.colorScheme.error
                         )
                     }
                 }

@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.time.LocalDate
 import kotlin.math.roundToLong
 
 class RecordViewModel(app: Application) : AndroidViewModel(app) {
@@ -18,6 +17,12 @@ class RecordViewModel(app: Application) : AndroidViewModel(app) {
 
     val recent: StateFlow<List<ExpenseWithItem>> = db.expenseDao().getRecent()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val cash: StateFlow<Long> = db.movementDao().balance(Account.CASH)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
+
+    val momo: StateFlow<Long> = db.movementDao().balance(Account.MOMO)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
 
     fun addExpense(item: Item, quantity: Double, account: Account, date: String) {
         val expense = Expense(

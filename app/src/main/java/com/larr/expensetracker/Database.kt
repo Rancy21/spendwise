@@ -99,11 +99,15 @@ interface CategoryDao {
     suspend fun delete(category: Category)
 }
 
-@Database(entities = [Item::class, Category::class, ItemCategoryCrossRef::class, Expense::class ], version = 4)
+@Database(
+    entities = [Item::class, Category::class, ItemCategoryCrossRef::class, Expense::class, Movement::class],
+    version = 4
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun itemDao(): ItemDao
     abstract fun category(): CategoryDao
     abstract fun expenseDao(): ExpenseDao
+    abstract fun movementDao(): MovementDao
 
     companion object {
         @Volatile

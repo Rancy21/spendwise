@@ -7,6 +7,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -33,10 +34,13 @@ data object RecordKey : NavKey
 @Serializable
 data object ReportsKey : NavKey
 
+@Serializable
+data object WalletKey : NavKey
 
 private data class Tab(val key: NavKey, val label: String, val icon: ImageVector)
 
 private val tabs = listOf(
+    Tab(WalletKey, "Home", Icons.Default.Home),
     Tab(ItemsKey, "Items", Icons.AutoMirrored.Filled.List),
     Tab(RecordKey, "Record", Icons.Default.Add),
     Tab(ReportsKey, "Reports", Icons.Default.DateRange)
@@ -77,6 +81,7 @@ fun AppNavigation() {
                 rememberViewModelStoreNavEntryDecorator()
             ),
             entryProvider = entryProvider {
+                entry<WalletKey> { WalletScreen() }
                 entry<ItemsKey>{ItemScreenV2()}
                 entry<RecordKey>{RecordScreen()}
                 entry<ReportsKey>{PlaceholderScreen("Reports")}
