@@ -77,11 +77,11 @@ abstract class ItemDao {
     abstract suspend fun update(item: Item)
 
     @Transaction
-    open suspend fun insertItemWithCategories(item: Item, categoryIds: List<Long>) {
+    open suspend fun insertItemWithCategories(item: Item, categoryIds: List<Long>): Boolean {
         val id = insertItem(item)
-        if (id != -1L) {
-            insertCrossRefs(categoryIds.map { ItemCategoryCrossRef(id, it) })
-        }
+        if (id == -1L) return false
+        insertCrossRefs(categoryIds.map { ItemCategoryCrossRef(id, it) })
+        return true
     }
 
     @Query("select * from items order by name")

@@ -1,3 +1,133 @@
 <resources>
     <string name="app_name">Expense Tracker</string>
+
+    <!-- Tabs -->
+    <string name="tab_home">Home</string>
+    <string name="tab_items">Items</string>
+    <string name="tab_record">Record</string>
+    <string name="tab_reports">Reports</string>
+
+    <!-- Common -->
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_ok">OK</string>
+    <string name="action_update">Update</string>
+    <string name="action_change">Change</string>
+    <string name="account_cash">Cash</string>
+    <string name="account_momo">Mobile money</string>
+
+    <!-- Home -->
+    <string name="home_title">Wallet</string>
+    <string name="home_total">Total</string>
+    <string name="home_to_account">To: %1$s</string>
+    <string name="home_delete_movement_cd">Delete movement</string>
+    <string name="home_negative_balance_hint">Check for a missing Add money entry.</string>
+    <string name="home_add_money">Add money</string>
+    <string name="home_transfer">Transfer</string>
+    <string name="home_recent">Recent movements</string>
+    <string name="home_empty_title">No movements yet</string>
+    <string name="home_empty_message">Use Add money to record cash or mobile money you have.</string>
+    <string name="home_amount">Amount</string>
+    <string name="home_fee_optional">Fee (optional)</string>
+    <string name="home_note_optional">Note (optional)</string>
+    <string name="home_from_to">From %1$s to %2$s</string>
+    <string name="home_into">Into %1$s</string>
+    <string name="home_from_label">From</string>
+    <string name="home_balance_warning">This is more than your %1$s balance (%2$s).</string>
+    <string name="home_added_to">Added to %1$s</string>
+    <string name="home_movement_transfer_title">%1$s → %2$s</string>
+    <string name="home_movement_fee">Fee %1$s</string>
+    <string name="home_signed_in_amount">+%1$s</string>
+    <string name="home_signed_out_amount">-%1$s</string>
+    <string name="home_money_added">Money added</string>
+    <string name="home_transfer_saved">Transfer saved</string>
+    <string name="home_delete_movement_title">Delete movement?</string>
+    <string name="home_delete_add_message">%1$s added to %2$s on %3$s.</string>
+    <string name="home_delete_transfer_message">%1$s from %2$s to %3$s on %4$s.</string>
+    <string name="home_delete_transfer_message_fee">%1$s from %2$s to %3$s on %4$s (fee %5$s).</string>
+    <string name="home_delete_movement_confirm">Delete</string>
+
+    <!-- Record -->
+    <string name="record_title">Record expense</string>
+    <string name="record_search">Search items</string>
+    <string name="record_no_items_title">No items yet</string>
+    <string name="record_no_items_message">Add an item in the Items tab, then come back to record an expense.</string>
+    <string name="record_no_results">No matching items</string>
+    <string name="record_price_per_unit">%1$s per %2$s</string>
+    <string name="record_change_item">Change item</string>
+    <string name="record_quantity_label">Quantity (%1$s)</string>
+    <string name="record_total">Total</string>
+    <string name="record_total_empty">—</string>
+    <string name="record_date">Date</string>
+    <string name="record_today">Today</string>
+    <string name="record_yesterday">Yesterday</string>
+    <string name="record_pick_date">Pick a date</string>
+    <string name="record_account">Account</string>
+    <string name="record_balance_warning">This is more than your %1$s balance (%2$s).</string>
+    <string name="record_save">Save expense</string>
+    <string name="record_saved">Expense saved</string>
+    <string name="record_recent">Recent</string>
+    <string name="record_empty_title">No expenses yet</string>
+    <string name="record_empty_message">Pick an item above and save your first expense.</string>
+    <string name="record_delete_title">Delete expense?</string>
+    <string name="record_delete_cd">Delete expense</string>
+    <string name="record_delete_message">%1$s\n%2$s %3$s · %4$s · %5$s\n%6$s</string>
+    <string name="record_delete_confirm">Delete</string>
+    <string name="record_row_details">%1$s %2$s · %3$s</string>
+
+    <!-- Items -->
+    <string name="items_title">Items</string>
+    <string name="items_search">Search items</string>
+    <string name="items_add">Add item</string>
+    <string name="items_empty_title">No items yet</string>
+    <string name="items_empty_message">Tap Add item to create your first item.</string>
+    <string name="items_no_results_title">No matching items</string>
+    <string name="items_no_results_message">Try a different search.</string>
+    <string name="items_manage_categories">Manage categories</string>
+    <string name="items_add_title">New item</string>
+    <string name="items_name">Name</string>
+    <string name="items_price">Price per unit</string>
+    <string name="items_unit">Unit</string>
+    <string name="items_categories">Categories</string>
+    <string name="items_save">Save item</string>
+    <string name="items_saved">Item saved</string>
+    <string name="items_duplicate_name">An item with this name already exists.</string>
+    <string name="items_price_invalid">Enter a price greater than 0.</string>
+    <string name="items_delete_title">Delete item?</string>
+    <string name="items_delete_cd">Delete item</string>
+    <string name="items_delete_message">Remove \"%1$s\" from your items? Past expenses keep the price you paid.</string>
+    <string name="items_has_expenses">\"%1$s\" has recorded expenses, so it can\'t be deleted.</string>
+    <string name="items_price_row">%1$s per %2$s</string>
+    <string name="items_update_title">Update price</string>
+    <string name="items_update_message">\"%1$s\" — past expenses keep their old price.</string>
+    <string name="items_update_label">Price per %1$s</string>
+    <string name="items_categories_none">No categories</string>
+    <string name="items_category_chips_delete">Delete category %1$s</string>
+
+    <!-- Categories -->
+    <string name="categories_title">Categories</string>
+    <string name="categories_add_label">New category</string>
+    <string name="categories_add">Add</string>
+    <string name="categories_empty">No categories yet. Add one below.</string>
+    <string name="categories_delete_title">Delete category?</string>
+    <string name="categories_delete_message">Delete \"%1$s\"? It will be removed from any items that use it.</string>
+    <string name="categories_duplicate">A category with this name already exists.</string>
+    <string name="categories_delete_content_description">Delete category %1$s</string>
+
+    <!-- Reports -->
+    <string name="reports_title">Reports</string>
+    <string name="reports_weekly">Weekly</string>
+    <string name="reports_monthly">Monthly</string>
+    <string name="reports_previous">‹ Previous</string>
+    <string name="reports_next">Next ›</string>
+    <string name="reports_spent">Spent on items</string>
+    <string name="reports_fees">Transfer fees (not included in Spent)</string>
+    <string name="reports_by_item">By item</string>
+    <string name="reports_by_category">By category</string>
+    <string name="reports_category_note">Items can have more than one category, so percentages can add up to more than 100 percent.</string>
+    <string name="reports_empty_title">No spending this period</string>
+    <string name="reports_empty_message">Expenses you record will show up here.</string>
+    <string name="reports_loading">Loading report…</string>
+    <string name="reports_item_row">%1$s (%2$s %3$s)</string>
+    <string name="reports_category_row">%1$s (%2$d%%)</string>
 </resources>

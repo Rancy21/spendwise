@@ -29,6 +29,6 @@ class WalletViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun delete(movement: Movement) {
-        viewModelScope.launch { dao.delete((movement)) }
+        viewModelScope.launch { dao.delete(movement) }
     }
 }

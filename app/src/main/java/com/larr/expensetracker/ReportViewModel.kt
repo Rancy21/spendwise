@@ -16,7 +16,7 @@ import java.time.temporal.TemporalAdjusters
 
 enum class Period { WEEK, MONTH }
 
-data class ReportSate(
+data class ReportState(
     val period: Period = Period.WEEK,
     val offset: Long = 0,
     val from: String = "",
@@ -32,7 +32,7 @@ class ReportViewModel(app: Application) : AndroidViewModel(app) {
     private val selection = MutableStateFlow(Period.WEEK to 0L)
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    val state: StateFlow<ReportSate> = selection.flatMapLatest { (period, offset) ->
+    val state: StateFlow<ReportState> = selection.flatMapLatest { (period, offset) ->
         val today = LocalDate.now()
         val start = if (period == Period.WEEK) {
             today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).plusWeeks(offset)
@@ -49,10 +49,10 @@ class ReportViewModel(app: Application) : AndroidViewModel(app) {
         combine(
             dao.total(from, to), dao.fees(from, to), dao.byItem(from, to), dao.byCategory(from, to)
         ) { total, fees, items, categories ->
-            ReportSate(period, offset, from, to, total, fees, items, categories)
+            ReportState(period, offset, from, to, total, fees, items, categories)
         }
 
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReportSate())
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ReportState())
 
     fun setPeriod(period: Period) {
         selection.value = period to 0L

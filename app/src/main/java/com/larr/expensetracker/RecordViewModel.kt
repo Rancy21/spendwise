@@ -3,6 +3,7 @@ package com.larr.expensetracker
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
@@ -24,6 +25,9 @@ class RecordViewModel(app: Application) : AndroidViewModel(app) {
     val momo: StateFlow<Long> = db.movementDao().balance(Account.MOMO)
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0L)
 
+    private val _saved = MutableStateFlow(false)
+    val saved: StateFlow<Boolean> = _saved
+
     fun addExpense(item: Item, quantity: Double, account: Account, date: String) {
         val expense = Expense(
             itemId = item.id,
@@ -33,10 +37,17 @@ class RecordViewModel(app: Application) : AndroidViewModel(app) {
             account = account,
             date = date
         )
-        viewModelScope.launch { db.expenseDao().insert(expense) }
+        viewModelScope.launch {
+            db.expenseDao().insert(expense)
+            _saved.value = true
+        }
     }
 
     fun deleteExpense(expense: Expense) {
         viewModelScope.launch { db.expenseDao().delete(expense) }
+    }
+
+    fun savedShown() {
+        _saved.value = false
     }
 }

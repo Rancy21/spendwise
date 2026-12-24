@@ -10,14 +10,19 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
+sealed interface ItemMessage {
+    data class HasExpenses(val name: String) : ItemMessage
+    data object DuplicateItem : ItemMessage
+    data object DuplicateCategory : ItemMessage
+}
+
 class ItemsViewModel(app: Application) : AndroidViewModel(app) {
     private val db = AppDatabase.get(app)
     private val itemDao = db.itemDao()
     private val categoryDao = db.category()
 
-    private val _message = MutableStateFlow<String?>(null)
-    val message: StateFlow<String?> = _message
-
+    private val _message = MutableStateFlow<ItemMessage?>(null)
+    val message: StateFlow<ItemMessage?> = _message
 
     val items: StateFlow<List<ItemWithCategories>> = itemDao.getAllWithCategories()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -27,9 +32,10 @@ class ItemsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun addItem(name: String, unit: String, price: Long, categoryIds: List<Long>) {
         viewModelScope.launch {
-            itemDao.insertItemWithCategories(
+            val inserted = itemDao.insertItemWithCategories(
                 Item(name = name, unit = unit, price = price), categoryIds
             )
+            if (!inserted) _message.value = ItemMessage.DuplicateItem
         }
     }
 
@@ -38,10 +44,9 @@ class ItemsViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 itemDao.delete(item)
             } catch (e: SQLiteConstraintException) {
-                _message.value = "\"${item.name}\" has recorded expenses, so it can't be deleted."
+                _message.value = ItemMessage.HasExpenses(item.name)
             }
         }
-
     }
 
     fun updateItem(item: Item) {
@@ -52,9 +57,8 @@ class ItemsViewModel(app: Application) : AndroidViewModel(app) {
 
     fun addCategory(name: String) {
         viewModelScope.launch {
-            categoryDao.insert(
-                Category(name = name)
-            )
+            val id = categoryDao.insert(Category(name = name))
+            if (id == -1L) _message.value = ItemMessage.DuplicateCategory
         }
     }
 
