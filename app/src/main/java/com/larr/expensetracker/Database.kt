@@ -108,6 +108,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun category(): CategoryDao
     abstract fun expenseDao(): ExpenseDao
     abstract fun movementDao(): MovementDao
+    abstract fun reportDao(): ReportDao
 
     companion object {
         @Volatile
