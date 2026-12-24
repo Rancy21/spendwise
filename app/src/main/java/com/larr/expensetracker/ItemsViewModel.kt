@@ -34,13 +34,14 @@ class ItemsViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun deleteItem(item: Item) {
-        try {
-            viewModelScope.launch {
+        viewModelScope.launch {
+            try {
                 itemDao.delete(item)
+            } catch (e: SQLiteConstraintException) {
+                _message.value = "\"${item.name}\" has recorded expenses, so it can't be deleted."
             }
-        } catch (e: SQLiteConstraintException) {
-            _message.value = "\"${item.name}\" has recorded expenses, so it can't be deleted."
         }
+
     }
 
     fun updateItem(item: Item) {
