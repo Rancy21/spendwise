@@ -34,7 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.window.Dialog
@@ -272,6 +271,7 @@ fun ItemsContent(
         }
 
         Button(
+            enabled = price.isNotBlank() && name.isNotBlank(),
             onClick = {
                 val p = price.toLongOrNull()
                 val cleanName = name.trim()
